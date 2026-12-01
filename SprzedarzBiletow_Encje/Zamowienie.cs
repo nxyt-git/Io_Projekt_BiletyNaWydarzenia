@@ -4,7 +4,10 @@
     {
         public int Id { get; set; }
         public int LiczbaBiletow { get; set; }
-        //status
-        
+        public IStanZamowienia Stan { get; set; }
+
+        private IStanZamowienia _stan;
+
+
     }
 }
