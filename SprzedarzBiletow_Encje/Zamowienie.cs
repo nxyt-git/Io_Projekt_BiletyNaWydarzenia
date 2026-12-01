@@ -7,7 +7,51 @@
         public IStanZamowienia Stan { get; set; }
 
         private IStanZamowienia _stan;
+        private PulaBiletow _pula;
+        private IPrzypisywanieBiletow _przypisywanieBiletow;
 
+        public Zamowienie(int liczbaBiletow, PulaBiletow pula, IPrzypisywanieBiletow przypisywanieBiletow)
+        {
+            LiczbaBiletow = liczbaBiletow;
+            _pula = pula;
+            _przypisywanieBiletow = przypisywanieBiletow;
+        }
 
+        public void Oplac()
+        {
+            Stan.Oplac(this);
+        }
+        public void OdrzucPlatnosc()
+        {
+            Stan.OdrzucPlatnosc(this);
+        }
+        public void Anuluj()
+        {
+            Stan.Anuluj(this);
+        }
+        public void Wygas()
+        {
+            Stan.Wygas(this);
+        }
+        public void PrzypiszBiletRecznie()
+        {
+            Stan.PrzypiszBiletRecznie(this);
+        }
+        public void ZwrocPieniadze()
+        {
+            Stan.ZwrocPieniadze(this);
+        }
+        private void UstawStan(IStanZamowienia stan)
+        {
+            Stan = stan;
+        }
+        private bool przypiszBilet()
+        {
+            return _przypisywanieBiletow.PrzypiszBilet(this);
+        }
+        private void ZwolnijBilety()
+        {
+            _pula.Zwolnij(LiczbaBiletow);
+        }
     }
 }
