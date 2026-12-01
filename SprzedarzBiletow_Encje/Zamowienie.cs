@@ -41,15 +41,15 @@
         {
             Stan.ZwrocPieniadze(this);
         }
-        private void UstawStan(IStanZamowienia stan)
+        internal void UstawStan(IStanZamowienia stan)
         {
             Stan = stan;
         }
-        private bool przypiszBilet()
+        internal bool przypiszBilet()
         {
             return _przypisywanieBiletow.PrzypiszBilet(this);
         }
-        private void ZwolnijBilety()
+        internal void ZwolnijBilety()
         {
             _pula.Zwolnij(LiczbaBiletow);
         }
