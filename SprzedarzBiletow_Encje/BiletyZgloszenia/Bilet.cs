@@ -11,6 +11,12 @@ namespace SprzedarzBiletow_Encje.BiletyZgloszenia
         public Guid ZamowienieId { get; }
         public string NazwaWydarzenia { get; }
 
+        /// <summary>
+        /// Konstruktor biletu
+        /// </summary>
+        /// <param name="wydarzenieId">Id wydarzenia</param>
+        /// <param name="zamowienieId">Id Zamówienia</param>
+        /// <param name="nazwaWydarzenia">Nazwa wydarzenia</param>
         public Bilet(Guid wydarzenieId, Guid zamowienieId, string nazwaWydarzenia)
         {
             WydarzenieId = wydarzenieId;

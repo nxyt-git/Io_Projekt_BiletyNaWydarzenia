@@ -15,6 +15,16 @@ namespace SprzedarzBiletow_Encje.BiletyZgloszenia
         public Guid OrganizatorId { get; }
         public PulaBiletow PulaBiletow { get; }
 
+        /// <summary>
+        /// Konstruktor wydarzenia
+        /// </summary>
+        /// <param name="nazwa">Nazwa wydarzenia</param>
+        /// <param name="opis">Opis wydarzenia</param>
+        /// <param name="dataWydarzenia">Data wydarzenia</param>
+        /// <param name="liczbaBiletow">Liczba dostepnych biletow na wydarzenie</param>
+        /// <param name="cenaBiletu">Cena biletu w PLN</param>
+        /// <param name="organizatorId">Id organizatora wydarzenia</param>
+        /// <exception cref="ArgumentException"></exception>
         public Wydarzenie(string nazwa, string opis, DateTime dataWydarzenia, int liczbaBiletow, decimal cenaBiletu, Guid organizatorId)
         {
             if (string.IsNullOrWhiteSpace(nazwa))
@@ -33,6 +43,15 @@ namespace SprzedarzBiletow_Encje.BiletyZgloszenia
             PulaBiletow = new PulaBiletow(liczbaBiletow);
         }
 
+        /// <summary>
+        /// Opcja edycji szczegolow wydarzenia
+        ///
+        /// </summary>
+        /// <param name="nowaNazwa">Nowa nazwa</param>
+        /// <param name="nowyOpis">Nowy opis</param>
+        /// <param name="nowaData">Nowa data</param>
+        /// <param name="nowaCena">Nowa cena</param>
+        /// <exception cref="NiedozwolonaOperacjaException"></exception>
         public void Edytuj(string nowaNazwa, string nowyOpis, DateTime nowaData, decimal nowaCena)
         {
             if (Status == StatusWydarzenia.Usuniete)
@@ -44,6 +63,10 @@ namespace SprzedarzBiletow_Encje.BiletyZgloszenia
             if (nowaCena >= 0) CenaBiletu = nowaCena;
         }
 
+        /// <summary>
+        /// Metoda potwierdzania wydarzeń, dostepna dla administracji
+        /// </summary>
+        /// <exception cref="NiedozwolonaOperacjaException"></exception>
         public void Zatwierdz()
         {
             if (Status != StatusWydarzenia.OczekujaceNaZatwierdzenie)
@@ -51,13 +74,20 @@ namespace SprzedarzBiletow_Encje.BiletyZgloszenia
             Status = StatusWydarzenia.Zatwierdzone;
         }
 
+        /// <summary>
+        /// Metoda odrzucania nieprawidłowych wydarzeń
+        /// </summary>
+        /// <exception cref="NiedozwolonaOperacjaException"></exception>
         public void Odrzuc()
         {
             if (Status != StatusWydarzenia.OczekujaceNaZatwierdzenie)
                 throw new NiedozwolonaOperacjaException("Można odrzucić tylko oczekujące wydarzenie.");
             Status = StatusWydarzenia.Odrzucone;
         }
-
+        /// <summary>
+        /// Metoda zaznaczania statusu wydarzeń jako usunięte,
+        /// Odrzucenie po zatwierdzeniu
+        /// </summary>
         public void Usun()
         {
             Status = StatusWydarzenia.Usuniete;
