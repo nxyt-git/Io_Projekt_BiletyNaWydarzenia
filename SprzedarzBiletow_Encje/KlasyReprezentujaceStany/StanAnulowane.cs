@@ -4,8 +4,11 @@ using System.Text;
 
 namespace SprzedarzBiletow_Encje.KlasyReprezentujaceStany
 {
+    /// <summary>
+    /// Klasa reprezentująca stan zgłoszeń anulowany
+    /// </summary>
     internal class StanAnulowane : StanZamowienia
     {
-        public override StatusZamowienia Status => throw new NotImplementedException();
+        public override StatusZamowienia Status => StatusZamowienia.Anulowane;
     }
 }

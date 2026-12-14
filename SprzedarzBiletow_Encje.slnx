@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="SprzedarzBiletow_Encje/SprzedarzBiletow_Encje.csproj" />
+  <Project Path="SprzedarzBiletow_Testy/SprzedarzBiletow_Testy.csproj" Id="661befa5-3c22-467c-bae5-3b2b15210198" />
 </Solution>

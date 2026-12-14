@@ -4,9 +4,12 @@ using System.Text;
 
 namespace SprzedarzBiletow_Encje.KlasyReprezentujaceStany
 {
+    /// <summary>
+    /// Klasa reprezentująca stan zgłoszeń opłaconych, dopóki bilet nie zostanie przypisany.
+    /// </summary>
     internal class StanOplaconeBezBiletu : StanZamowienia
     {
-        public override StatusZamowienia Status => throw new NotImplementedException();
+        public override StatusZamowienia Status => StatusZamowienia.OplaconeBezBiletu;
         public override void PrzypiszBiletRecznie(Zamowienie zamowienie)
         {
             zamowienie.PrzypiszBiletRecznie();
