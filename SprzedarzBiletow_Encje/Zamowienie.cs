@@ -1,24 +1,39 @@
-﻿using SprzedarzBiletow_Encje.KlasyReprezentujaceStany;
+using SprzedarzBiletow_Encje.KlasyReprezentujaceStany;
 
 namespace SprzedarzBiletow_Encje
 {
+
     public class Zamowienie
     {
+        
         public Guid Id { get; } = Guid.NewGuid();
-        public int LiczbaBiletow { get; set; }
+
+       
+        public int LiczbaBiletow { get; private set; }
+
+      
         public IStanZamowienia Stan { get; set; }
 
-        private IStanZamowienia _stan;
-        private PulaBiletow _pula;
-        private IPrzypisywanieBiletow _przypisywanieBiletow;
+        private readonly PulaBiletow _pula;
+        private readonly IPrzypisywanieBiletow _przypisywanieBiletow;
+
 
         public Zamowienie(int liczbaBiletow, PulaBiletow pula, IPrzypisywanieBiletow przypisywanieBiletow)
         {
-            pula.Zarezerwuj(liczbaBiletow);
-            LiczbaBiletow = liczbaBiletow;
+            ArgumentNullException.ThrowIfNull(pula);
+            ArgumentNullException.ThrowIfNull(przypisywanieBiletow);
+
             _pula = pula;
             _przypisywanieBiletow = przypisywanieBiletow;
+
+            ZarezerwujBilety(liczbaBiletow);
             Stan = new StanZarezerwowane();
+        }
+
+        private void ZarezerwujBilety(int liczbaBiletow)
+        {
+            _pula.Zarezerwuj(liczbaBiletow);
+            LiczbaBiletow = liczbaBiletow;
         }
 
         public void Oplac()
