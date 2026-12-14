@@ -9,6 +9,6 @@ namespace SprzedarzBiletow_Encje.KlasyReprezentujaceStany
     /// </summary>
     internal class StanZwrocone : StanZamowienia
     {
-        public override StatusZamowienia Status => throw new NotImplementedException();
+        public override StatusZamowienia Status => StatusZamowienia.Zwrocone;
     }
 }

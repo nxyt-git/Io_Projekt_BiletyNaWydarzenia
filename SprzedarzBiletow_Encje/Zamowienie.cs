@@ -1,4 +1,6 @@
-﻿namespace SprzedarzBiletow_Encje
+﻿using SprzedarzBiletow_Encje.KlasyReprezentujaceStany;
+
+namespace SprzedarzBiletow_Encje
 {
     public class Zamowienie
     {
@@ -15,6 +17,7 @@
             LiczbaBiletow = liczbaBiletow;
             _pula = pula;
             _przypisywanieBiletow = przypisywanieBiletow;
+            Stan = new StanZarezerwowane();
         }
 
         public void Oplac()

@@ -9,7 +9,7 @@ namespace SprzedarzBiletow_Encje.KlasyReprezentujaceStany
     /// </summary>
     internal class StanOplaconeBezBiletu : StanZamowienia
     {
-        public override StatusZamowienia Status => throw new NotImplementedException();
+        public override StatusZamowienia Status => StatusZamowienia.OplaconeBezBiletu;
         public override void PrzypiszBiletRecznie(Zamowienie zamowienie)
         {
             zamowienie.PrzypiszBiletRecznie();
