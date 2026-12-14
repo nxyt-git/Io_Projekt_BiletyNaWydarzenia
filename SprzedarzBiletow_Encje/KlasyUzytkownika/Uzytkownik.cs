@@ -21,7 +21,11 @@ namespace SprzedarzBiletow_Encje.KlasyUzytkownika
             Email = email;
             Haslo = haslo;
         }
-
+        /// <summary>
+        /// Metoda logowania użytkownika
+        /// </summary>
+        /// <param name="haslo"></param>
+        /// <returns></returns>
         public virtual bool Zaloguj(string haslo)
         {
             if (Haslo == haslo)
@@ -31,7 +35,9 @@ namespace SprzedarzBiletow_Encje.KlasyUzytkownika
             }
             return false;
         }
-
+        /// <summary>
+        /// Metoda wylogowania użytkownika
+        /// </summary>
         public void Wyloguj()
         {
             CzyZalogowany = false;

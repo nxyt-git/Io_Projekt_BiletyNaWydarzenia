@@ -21,7 +21,12 @@ namespace SprzedarzBiletow_Encje.KlasyUzytkownika
             NazwaOrganizacji = nazwaOrganizacji;
             CzyZatwierdzony = false;
         }
-
+        /// <summary>
+        /// Metoda pozwalająca na logowanie organizatorom do serwisu, dopiero po weryfikacji konta przez administratora.
+        /// </summary>
+        /// <param name="haslo"></param>
+        /// <returns></returns>
+        /// <exception cref="NiedozwolonaOperacjaException"></exception>
         public override bool Zaloguj(string haslo)
         {
             if (!CzyZatwierdzony)
@@ -34,7 +39,16 @@ namespace SprzedarzBiletow_Encje.KlasyUzytkownika
         {
             CzyZatwierdzony = true;
         }
-
+        /// <summary>
+        /// Metoda tworzenia wydarzeń poprzez organizatora
+        /// </summary>
+        /// <param name="nazwa">Nazwa wydarzenia</param>
+        /// <param name="opis">Opis wydarzenia</param>
+        /// <param name="data">Data wydarzenia</param>
+        /// <param name="liczbaBiletow">Pula biletow</param>
+        /// <param name="cenaBiletu">Cena biletu</param>
+        /// <returns></returns>
+        /// <exception cref="NiedozwolonaOperacjaException"></exception>
         public Wydarzenie UtworzWydarzenie(string nazwa, string opis, DateTime data, int liczbaBiletow, decimal cenaBiletu)
         {
             if (!CzyZatwierdzony)
@@ -44,7 +58,15 @@ namespace SprzedarzBiletow_Encje.KlasyUzytkownika
             _wydarzenia.Add(wydarzenie);
             return wydarzenie;
         }
-
+        /// <summary>
+        /// Metoda edycji wydarzeń
+        /// </summary>
+        /// <param name="wydarzenieId"></param>
+        /// <param name="nowaNazwa"></param>
+        /// <param name="nowyOpis"></param>
+        /// <param name="nowaData"></param>
+        /// <param name="nowaCena"></param>
+        /// <exception cref="NiedozwolonaOperacjaException"></exception>
         public void EdytujWydarzenie(Guid wydarzenieId, string nowaNazwa, string nowyOpis, DateTime nowaData, decimal nowaCena)
         {
             var wydarzenie = _wydarzenia.FirstOrDefault(w => w.Id == wydarzenieId)
@@ -52,7 +74,12 @@ namespace SprzedarzBiletow_Encje.KlasyUzytkownika
 
             wydarzenie.Edytuj(nowaNazwa, nowyOpis, nowaData, nowaCena);
         }
-
+        /// <summary>
+        /// Metoda wyliczajaca statystki sprzedaży danego wydarzenia.
+        /// </summary>
+        /// <param name="wydarzenieId"></param>
+        /// <returns></returns>
+        /// <exception cref="NiedozwolonaOperacjaException"></exception>
         public (int Sprzedane, int Dostepne, decimal Przychod) PobierzStatystykiSprzedazy(Guid wydarzenieId)
         {
             var wydarzenie = _wydarzenia.FirstOrDefault(w => w.Id == wydarzenieId)

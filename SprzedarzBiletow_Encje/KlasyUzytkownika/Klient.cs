@@ -18,6 +18,12 @@ namespace SprzedarzBiletow_Encje.KlasyUzytkownika
 
         public Klient(string email, string haslo) : base(email, haslo) { }
 
+        /// <summary>
+        /// Lista wydarzeń zatwierdzonych przez administratora, które klient może przeglądać.
+        /// </summary>
+        /// <param name="wydarzenia"></param>
+        /// <param name="fraza"></param>
+        /// <returns></returns>
         public IEnumerable<Wydarzenie> PrzegladajWydarzenia(IEnumerable<Wydarzenie> wydarzenia, string? fraza = null)
         {
             var dostepne = wydarzenia.Where(w => w.Status == StatusWydarzenia.Zatwierdzone);
@@ -29,7 +35,15 @@ namespace SprzedarzBiletow_Encje.KlasyUzytkownika
 
             return dostepne.ToList();
         }
-
+        /// <summary>
+        /// Metoda kupna biletu przez klienta
+        /// </summary>
+        /// <param name="wydarzenie">Wydarzenie na które klient kupuje bilet</param>
+        /// <param name="liczbaBiletow">Liczba biletów, które klient kupuje</param>
+        /// <param name="przypisywanieBiletow">Interface przypisania biletów</param>
+        /// <param name="systemPlatnosci">Interface systemu płatności</param>
+        /// <returns></returns>
+        /// <exception cref="NiedozwolonaOperacjaException"></exception>
         public Zamowienie KupBilet(
             Wydarzenie wydarzenie,
             int liczbaBiletow,
@@ -63,14 +77,22 @@ namespace SprzedarzBiletow_Encje.KlasyUzytkownika
 
             return zamowienie;
         }
-
+        /// <summary>
+        /// Metoda zgłoszenia problemów przez klienta
+        /// </summary>
+        /// <param name="tresc">Treść zgłoszenia</param>
+        /// <param name="zamowienie">Zamówienie którego dotyczy zgłoszenie</param>
+        /// <returns></returns>
         public Zgloszenie ZglosProblem(string tresc, Zamowienie? zamowienie = null)
         {
             var zgloszenie = new Zgloszenie(Id, tresc, zamowienie);
             _zgloszenia.Add(zgloszenie);
             return zgloszenie;
         }
-
+        /// <summary>
+        /// Dodanie biletu do listy biletów klienta.
+        /// </summary>
+        /// <param name="bilet"></param>
         internal void DodajBilet(Bilet bilet)
         {
             _posiadaneBilety.Add(bilet);
