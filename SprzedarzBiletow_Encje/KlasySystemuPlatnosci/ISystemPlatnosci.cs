@@ -4,7 +4,8 @@ using System.Text;
 
 namespace SprzedarzBiletow_Encje.KlasySystemuPlatnosci
 {
-    internal interface ISystemPlatnosci
+    public interface ISystemPlatnosci
     {
+        bool PrzetworzPlatnosc(Guid zamowienieId, decimal kwota);
     }
 }

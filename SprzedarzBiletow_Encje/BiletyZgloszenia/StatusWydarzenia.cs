@@ -4,7 +4,11 @@ using System.Text;
 
 namespace SprzedarzBiletow_Encje.BiletyZgloszenia
 {
-    internal class StatusZgloszenia
+    public enum StatusWydarzenia
     {
+        OczekujaceNaZatwierdzenie,
+        Zatwierdzone,
+        Odrzucone,
+        Usuniete
     }
 }

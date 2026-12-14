@@ -2,7 +2,7 @@
 {
     public class Zamowienie
     {
-        public int Id { get; set; }
+        public Guid Id { get; } = Guid.NewGuid();
         public int LiczbaBiletow { get; set; }
         public IStanZamowienia Stan { get; set; }
 
