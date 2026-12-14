@@ -14,6 +14,7 @@ namespace SprzedarzBiletow_Encje
 
         public Zamowienie(int liczbaBiletow, PulaBiletow pula, IPrzypisywanieBiletow przypisywanieBiletow)
         {
+            pula.Zarezerwuj(liczbaBiletow);
             LiczbaBiletow = liczbaBiletow;
             _pula = pula;
             _przypisywanieBiletow = przypisywanieBiletow;
